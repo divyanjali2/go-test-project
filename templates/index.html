@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+</head>
+<body>
+    <h1>Student Management System</h1>
+
+    <a href="/create">Add Student</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Age</th>
+            <th>Action</th>
+        </tr>
+
+        {{range .}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.Name}}</td>
+            <td>{{.Email}}</td>
+            <td>{{.Course}}</td>
+            <td>{{.Age}}</td>
+            <td>
+                <a href="/delete?id={{.ID}}">Delete</a>
+            </td>
+        </tr>
+        {{end}}
+    </table>
+</body>
+</html>
